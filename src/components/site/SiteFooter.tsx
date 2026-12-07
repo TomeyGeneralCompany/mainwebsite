@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { assetUrl } from '@/lib/asset';
 
 const mottos = [
   'Observe. Adjust. Amplify.',
@@ -13,7 +14,7 @@ export default function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-8 px-6 py-12 lg:grid-cols-[1fr_auto] lg:items-center lg:px-8">
         <div className="flex items-center gap-4">
           <img
-            src="/assets/logo.png"
+            src={assetUrl('assets/logo.png')}
             alt="Tomey General Company LLC"
             className="h-20 w-20 rounded-full bg-white object-contain p-1 shadow-[0_0_0_3px_#08bfc1]"
           />
@@ -30,7 +31,7 @@ export default function SiteFooter() {
           <Link to="/apps" className="text-brand-soft transition hover:text-white">
             Apps
           </Link>
-          <a href="/#contact" className="text-brand-soft transition hover:text-white">
+          <a href={assetUrl('#contact')} className="text-brand-soft transition hover:text-white">
             Request Service
           </a>
         </div>

@@ -3,6 +3,7 @@ import { ArrowUpRight, Download, Gamepad2 } from 'lucide-react';
 import SiteHeader from '@/components/site/SiteHeader';
 import SiteFooter from '@/components/site/SiteFooter';
 import PageHero from '@/components/site/PageHero';
+import { assetUrl } from '@/lib/asset';
 
 type DownloadVariant = {
   platform: string;
@@ -53,13 +54,13 @@ const apps: AppEntry[] = [
     description:
       'MAVIS — Media Automation and Video Integration System — is a local video production studio developed by Tomey General Company LLC. It installs and runs on your own machine, with builds available for Windows and Linux.',
     icon: Gamepad2,
-    logo: '/assets/mavis-logo.png',
+    logo: assetUrl('assets/mavis-logo.png'),
     version: '0.1.1',
     downloads: [
       {
         platform: 'Windows',
         label: 'Windows 10 / 11',
-        file: '/downloads/mavis_0.1.1_windows_setup.exe',
+        file: assetUrl('downloads/mavis_0.1.1_windows_setup.exe'),
         fileName: 'MAVIS-Windows-Setup.exe',
         size: '77 MB',
         sha256: '0b0a4dbb69a88ba4bae7adba3d78b354c6013a7e73dbb1a6e1bf0f7869fec024',
@@ -69,7 +70,7 @@ const apps: AppEntry[] = [
       {
         platform: 'Linux',
         label: 'Debian / Ubuntu',
-        file: '/downloads/mavis_0.1.1_all.deb',
+        file: assetUrl('downloads/mavis_0.1.1_all.deb'),
         fileName: 'mavis_0.1.1_all.deb',
         size: '58 KB',
         sha256: '1370d4889e5b368dc2d34450dc9d3b4b433ef5ac4fa9368b79848fdb37bddfdb',

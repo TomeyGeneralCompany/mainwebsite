@@ -1,11 +1,12 @@
 import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { assetUrl } from '@/lib/asset';
 
 export default function Dromonaut() {
   return (
     <div className="fixed inset-0 bg-[#060b10]">
       <iframe
-        src="/dromonaut/index.html"
+        src={assetUrl('dromonaut/index.html')}
         title="Dromonaut racing game"
         className="h-full w-full border-0"
         allowFullScreen

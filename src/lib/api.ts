@@ -1,5 +1,7 @@
-import { createClient } from '@metagptx/web-sdk';
-
-// Create client instance
-export const client = createClient();
-
+export const client = {
+  auth: {
+    login() {
+      window.location.href = import.meta.env.BASE_URL || '/';
+    },
+  },
+};

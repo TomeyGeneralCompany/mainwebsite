@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, Gamepad2 } from 'lucide-react';
 import SiteHeader from '@/components/site/SiteHeader';
 import SiteFooter from '@/components/site/SiteFooter';
+import { assetUrl } from '@/lib/asset';
 
 type Area = {
   title: string;
@@ -204,7 +205,7 @@ export default function TomeyGeneralHomepage() {
             <div className="flex w-full flex-col items-center">
               <div className="w-full max-w-[420px] border-8 border-brand bg-white p-3 shadow-[0_0_0_10px_rgba(8,191,193,0.85),0_24px_60px_rgba(0,0,0,0.35)]">
                 <img
-                  src="/assets/logo.png"
+                  src={assetUrl('assets/logo.png')}
                   alt="Tomey General Company LLC mascot"
                   className="mx-auto h-auto w-full object-contain"
                 />

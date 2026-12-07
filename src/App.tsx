@@ -26,7 +26,7 @@ const App = () => (
     {/* MODULE_PROVIDERS_END */}
     <TooltipProvider>
       <Toaster />
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/publishing" element={<Publishing />} />
@@ -41,6 +41,7 @@ const App = () => (
           <Route path="/apps/dromonaut" element={<Dromonaut />} />
           <Route path="/auth/callback" element={<AuthCallback />} />
           <Route path="/auth/error" element={<AuthError />} />
+          <Route path="*" element={<Index />} />
           {/* MODULE_ROUTES_START */}
           {/* MODULE_ROUTES_END */}
         </Routes>
