@@ -1,0 +1,12 @@
+{
+  "name": "Dromonaut — Tomey General Racing Championship",
+  "short_name": "Dromonaut",
+  "description": "A quick, company-team arcade racing game.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#07131d",
+  "theme_color": "#07131d",
+  "icons": [{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

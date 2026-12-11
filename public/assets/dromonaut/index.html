@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07131d">
+  <meta name="description" content="Dromonaut: The Tomey General Racing Championship. Pick your company, hit the track, and race for the flag.">
+  <title>Dromonaut — Racing Championship</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="stage" aria-label="Dromonaut racing game">
+    <canvas id="game" width="960" height="540" aria-label="Dromonaut game screen"></canvas>
+    <div class="touch-controls" aria-label="Touch controls">
+      <div class="touch-cluster steering">
+        <button data-key="ArrowLeft" aria-label="Steer left">◀</button>
+        <button data-key="ArrowRight" aria-label="Steer right">▶</button>
+      </div>
+      <div class="touch-cluster pedals">
+        <button data-key="ArrowDown" aria-label="Brake">BRAKE</button>
+        <button data-key="ArrowUp" aria-label="Accelerate">GAS</button>
+      </div>
+    </div>
+  </main>
+  <script src="game.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
+    }
+  </script>
+</body>
+</html>
