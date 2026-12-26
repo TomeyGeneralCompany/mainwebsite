@@ -47,6 +47,7 @@ const apps: AppEntry[] = [
     description:
       'Get the full WALT business automation lineup in one bundle — Automatic Invoicing, Automatic Ticketing, Email Scanner, and Outreach / Cold Emailer.',
     icon: Layers,
+    logo: assetUrl('assets/walt-logo.png'),
     price: '$149',
     gumroadUrl: 'https://tomeygeneral.gumroad.com/l/walt-suite',
     ctaLabel: 'Get WALT Complete Suite — $149',
@@ -58,6 +59,7 @@ const apps: AppEntry[] = [
     description:
       'Generate, organize, and send client invoices automatically with streamlined local workflows built for small teams and operators.',
     icon: FileText,
+    logo: assetUrl('assets/walt-logo.png'),
     price: '$40',
     gumroadUrl: 'https://tomeygeneral.gumroad.com/l/walt-invoicing',
     ctaLabel: 'Get Automatic Invoicing — $40',
@@ -69,6 +71,7 @@ const apps: AppEntry[] = [
     description:
       'Capture incoming requests, open structured work tickets automatically, and keep shop or support queues moving without manual entry.',
     icon: Ticket,
+    logo: assetUrl('assets/walt-logo.png'),
     price: '$40',
     gumroadUrl: 'https://tomeygeneral.gumroad.com/l/walt-ticketing',
     ctaLabel: 'Get Automatic Ticketing — $40',
@@ -80,6 +83,7 @@ const apps: AppEntry[] = [
     description:
       'Scan incoming email threads automatically to surface actionable orders, alerts, and key customer details without digging through clutter.',
     icon: MailSearch,
+    logo: assetUrl('assets/walt-logo.png'),
     price: '$40',
     gumroadUrl: 'https://tomeygeneral.gumroad.com/l/walt-email-scanner',
     ctaLabel: 'Get Email Scanner — $40',
@@ -91,6 +95,7 @@ const apps: AppEntry[] = [
     description:
       'Manage prospect lists and run structured outbound email campaigns directly from your own workstation.',
     icon: Send,
+    logo: assetUrl('assets/walt-logo.png'),
     price: '$40',
     gumroadUrl: 'https://tomeygeneral.gumroad.com/l/walt-outreach',
     ctaLabel: 'Get Outreach / Cold Emailer — $40',
