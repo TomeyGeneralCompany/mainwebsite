@@ -1,5 +1,18 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Download, Gamepad2, Monitor, Smartphone, Video } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Download,
+  FileText,
+  Gamepad2,
+  Layers,
+  MailSearch,
+  Monitor,
+  Send,
+  ShoppingBag,
+  Smartphone,
+  Ticket,
+  Video,
+} from 'lucide-react';
 import SiteHeader from '@/components/site/SiteHeader';
 import SiteFooter from '@/components/site/SiteFooter';
 import PageHero from '@/components/site/PageHero';
@@ -33,11 +46,83 @@ type DownloadableApp = BaseApp & {
   kind: 'download';
   version: string;
   releaseUrl: string;
+  purchaseUrl?: string;
+  purchaseLabel?: string;
   footnote?: string;
   downloads: DownloadVariant[];
 };
 
+type StoreSoftware = BaseApp & {
+  price: string;
+  gumroadUrl: string;
+  ctaLabel: string;
+};
+
 type AppEntry = PlayableApp | DownloadableApp;
+
+const storeSoftware: StoreSoftware[] = [
+  {
+    name: 'WALT Complete Suite',
+    category: 'Full Automation Bundle · All 4 WALT Apps',
+    description:
+      'Get the full WALT business automation lineup in one bundle — Automatic Invoicing, Automatic Ticketing, Email Scanner, and Outreach / Cold Emailer.',
+    icon: Layers,
+    price: '$149',
+    gumroadUrl: 'https://tomeygeneral.gumroad.com/l/walt-suite',
+    ctaLabel: 'Get WALT Complete Suite — $149',
+  },
+  {
+    name: 'WALT Automatic Invoicing',
+    category: 'Automated Billing & Invoices',
+    description:
+      'Generate, organize, and send client invoices automatically with streamlined local workflows built for small teams and operators.',
+    icon: FileText,
+    price: '$40',
+    gumroadUrl: 'https://tomeygeneral.gumroad.com/l/walt-invoicing',
+    ctaLabel: 'Get Automatic Invoicing — $40',
+  },
+  {
+    name: 'WALT Automatic Ticketing',
+    category: 'Job & Support Ticket Automation',
+    description:
+      'Capture incoming requests, open structured work tickets automatically, and keep shop or support queues moving without manual entry.',
+    icon: Ticket,
+    price: '$40',
+    gumroadUrl: 'https://tomeygeneral.gumroad.com/l/walt-ticketing',
+    ctaLabel: 'Get Automatic Ticketing — $40',
+  },
+  {
+    name: 'WALT Email Scanner',
+    category: 'Inbox Parsing & Extraction',
+    description:
+      'Scan incoming email threads automatically to surface actionable orders, alerts, and key customer details without digging through clutter.',
+    icon: MailSearch,
+    price: '$40',
+    gumroadUrl: 'https://tomeygeneral.gumroad.com/l/walt-email-scanner',
+    ctaLabel: 'Get Email Scanner — $40',
+  },
+  {
+    name: 'WALT Outreach / Cold Emailer',
+    category: 'Prospecting & Automated Outreach',
+    description:
+      'Manage prospect lists and run structured outbound email campaigns directly from your own workstation.',
+    icon: Send,
+    price: '$40',
+    gumroadUrl: 'https://tomeygeneral.gumroad.com/l/walt-outreach',
+    ctaLabel: 'Get Outreach / Cold Emailer — $40',
+  },
+  {
+    name: 'MAVIS Video Pipeline',
+    category: 'Local Video Production & Automation',
+    description:
+      'End-to-end local video production pipeline with automated narration, assembly, and FFmpeg rendering on your own machine.',
+    icon: Video,
+    logo: assetUrl('assets/mavis-logo.png'),
+    price: '$50',
+    gumroadUrl: 'https://tomeygeneral.gumroad.com/l/mavis',
+    ctaLabel: 'Get MAVIS Video Pipeline — $50',
+  },
+];
 
 const apps: AppEntry[] = [
   {
@@ -59,6 +144,8 @@ const apps: AppEntry[] = [
     logo: assetUrl('assets/mavis-logo.png'),
     version: '0.2.0',
     releaseUrl: 'https://github.com/TomeyGeneralCompany/MAVIS/releases/tag/v0.2.0',
+    purchaseUrl: 'https://tomeygeneral.gumroad.com/l/mavis',
+    purchaseLabel: 'Buy MAVIS Video Pipeline ($50)',
     footnote: 'Signed machine activation is required after installation on either platform.',
     downloads: [
       {
@@ -186,7 +273,7 @@ const cardClass = 'group flex flex-col border-r border-b border-line bg-white p-
 const ctaClass =
   'inline-flex min-h-[44px] items-center justify-center gap-2 self-start border-2 border-brand bg-brand px-4 py-2.5 text-xs font-black uppercase tracking-[0.12em] text-white shadow-[4px_4px_0_#08bfc1] transition hover:-translate-y-0.5';
 
-function AppHeading({ app, index, badge }: { app: AppEntry; index: number; badge: string }) {
+function AppHeading({ app, index, badge }: { app: BaseApp; index: number; badge: string }) {
   const Icon = app.icon;
 
   return (
@@ -203,7 +290,9 @@ function AppHeading({ app, index, badge }: { app: AppEntry; index: number; badge
             <Icon className="h-6 w-6 text-ink" />
           </span>
         )}
-        <span className="bg-ink px-3 py-1 text-[0.65rem] font-black uppercase tracking-[0.14em] text-teal">{badge}</span>
+        <span className="bg-ink px-3 py-1 text-[0.65rem] font-black uppercase tracking-[0.14em] tabular-nums text-teal">
+          {badge}
+        </span>
       </div>
 
       <p className="mt-6 text-sm font-black tracking-[0.1em] text-teal-deep">{String(index + 1).padStart(2, '0')}</p>
@@ -222,12 +311,38 @@ export default function Apps() {
       <main>
         <PageHero
           title="Apps"
-          description="Alongside its operating areas, Tomey General Company, LLC develops software applications and digital tools, covering a wide range of areas. Select an app below to open or download it."
+          description="Alongside its operating areas, Tomey General Company, LLC develops software applications and digital tools, covering a wide range of areas. Select an app below to purchase, open, or download it."
         />
 
         <section className="bg-paper">
           <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
             <div className="max-w-3xl">
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-brand-deep">Software Store</p>
+              <h2 className="mt-3 text-2xl font-black uppercase sm:text-3xl">WALT &amp; MAVIS Software</h2>
+              <span className="mt-4 block h-[5px] w-20 bg-teal" />
+            </div>
+
+            <div className="mt-10 grid gap-0 border-l border-t border-line md:grid-cols-2 lg:grid-cols-3">
+              {storeSoftware.map((item, index) => (
+                <div key={item.name} className={cardClass}>
+                  <AppHeading app={item} index={index} badge={item.price} />
+                  <div className="mt-6 pt-4 border-t border-line">
+                    <a
+                      href={item.gumroadUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={ctaClass}
+                    >
+                      <ShoppingBag className="h-4 w-4" />
+                      {item.ctaLabel}
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-16 max-w-3xl">
               <p className="text-xs font-black uppercase tracking-[0.18em] text-brand-deep">Available apps</p>
               <h2 className="mt-3 text-2xl font-black uppercase sm:text-3xl">Play Or Download</h2>
               <span className="mt-4 block h-[5px] w-20 bg-teal" />
@@ -251,6 +366,21 @@ export default function Apps() {
                   <div key={app.name} className={cardClass}>
                     <AppHeading app={app} index={index} badge={`Version ${app.version}`} />
 
+                    {app.purchaseUrl && (
+                      <div className="mt-6">
+                        <a
+                          href={app.purchaseUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={ctaClass}
+                        >
+                          <ShoppingBag className="h-4 w-4" />
+                          {app.purchaseLabel || 'Purchase License'}
+                          <ArrowUpRight className="h-4 w-4" />
+                        </a>
+                      </div>
+                    )}
+
                     <div className="mt-6 flex-1 space-y-4 border-t border-line pt-5">
                       {app.downloads.map((variant) => (
                         <div key={variant.platform} className="border border-line bg-mist/50 p-4">
@@ -260,11 +390,9 @@ export default function Apps() {
                               {variant.label}
                             </span>
                           </div>
-
                           <p className="mt-1 break-all text-xs text-body">
                             {variant.fileName} · {variant.size}
                           </p>
-
                           <a
                             href={variant.file}
                             target="_blank"
